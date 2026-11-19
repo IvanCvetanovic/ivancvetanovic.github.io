@@ -36,7 +36,7 @@
 <body>
 <header>
   <h1>Privacy Policy</h1>
-  <p class="meta">PhotoFetch · Last updated 16 October 2026</p>
+  <p class="meta">PhotoFetch · Last updated 19 November 2026</p>
 </header>
 
 <p class="lede">PhotoFetch ("the App") is developed by Ivan Cvetanović ("I", "me"). This policy explains what information the App handles and who else receives it. The App has no user accounts, and I do not run any servers that receive your data.</p>
@@ -50,7 +50,7 @@
 <li>The App does not ask for permission to use your location, contacts, camera or microphone.</li>
 </ul>
 <h2>Your Photos and Their Search Index on Your Device</h2>
-<p>The App reads the photos in the folders you choose to index. If you share only selected photos with the App in Android's permission dialog, it reads just those. For each photo it works out the text in the picture (OCR), up to five labels for what is shown, such as "Dog" or "Beach", and a CLIP embedding, which is a list of 512 numbers that describes what the picture looks like, so that you can search by description. It also adds the label "Screenshot" when the file name or folder name contains "screenshot".</p>
+<p>The App reads the photos in the folders you choose to index. If you share only selected photos with the App in Android's permission dialog, it reads just those. For each photo it works out the text in the picture (OCR), up to eight labels for what is shown, such as "Dog" or "Beach" (the five most informative ones plus up to three generic ones, such as "Sky"), and a CLIP embedding, which is a list of 512 numbers that describes what the picture looks like, so that you can search by description. It also adds the label "Screenshot" when the file name or folder name contains "screenshot".</p>
 <p>All of this happens on your device. The text and label models and the two CLIP models are part of the App, so no photo is sent anywhere to be analyzed and the App does not download any model. Indexing works without an internet connection. When you search, your words are matched against the index on your device, and the App does not save what you search for.</p>
 <p>The index is a database in the App's private storage. For each photo it holds the photo's Android media ID, its file path, the date it was taken, the recognized text, the labels, the ID of the folder it was indexed under, the CLIP embedding, and whether processing has finished. On Android 10, the photo library component the App uses copies each photo it analyses into the App's private cache, and the stored file path is then the path of that copy. Those copies stay in the cache until Android clears it, you clear the App's storage, or you uninstall the App. To show previews, the photo library component may also keep small thumbnail copies of your photos in the App's cache. Android can clear these at any time, and they are removed when you clear the App's storage or uninstall it.</p>
 <p>The App also stores a few settings on your device: whether you have seen the welcome screens, the indexing speed you chose, the folders you chose, whether background indexing waits until your phone is charging, whether the Personalised ads switch is on, whether Pro is unlocked, and when a temporary Fast unlock ends. The two CLIP model files (about 89 MB and 64 MB) are copied from inside the App into its private storage the first time they are needed. They contain no personal data.</p>
