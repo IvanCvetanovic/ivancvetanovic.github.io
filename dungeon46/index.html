@@ -37,6 +37,13 @@
   .lvl .name { flex:1; min-width:0; overflow-wrap:anywhere; }
   .mini { min-width:44px; min-height:44px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text); font-size:18px; }
   .mini:disabled { opacity:.3; }
+  .steps li { margin: 10px 0; font-size: 19px; }
+  .add { display:block; text-align:center; padding:12px; margin:8px 0 16px; border:2px dashed var(--line); border-radius:10px; color:var(--soft); cursor:pointer; }
+  .center { text-align:center; }
+  details { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  summary { color:var(--gold); cursor:pointer; padding:4px 0; min-height:32px; }
+  details p { color:var(--soft); font-size:16px; }
+  details p b { color:var(--text); }
   [hidden] { display:none !important; }
   small, .small { color:var(--soft); font-size:15px; }
   b.k { color: var(--gold); }
@@ -44,44 +51,34 @@
 </head>
 <body>
 <main>
-  <h1><span>Custom dungeons</span> on Android</h1>
-  <p class="lead">Play fan-made levels for Magic Rampage, like <b>Dungeon 46</b>. This page makes a <b>second copy</b> of the game on your phone with the levels inside. Your real game and your account are not changed.</p>
+  <h1><span>Custom dungeons</span> for Magic Rampage</h1>
+  <p class="lead">Play fan-made levels on Android in a <b>second copy</b> of the game. Your real game and account are not touched.</p>
 
   <div class="card">
-    <b>Read this first</b>
-    <ul>
-      <li>You need an <b>Android</b> phone or tablet with <b>Magic Rampage installed from Google Play</b>. It does not work on iPhone or iPad.</li>
-      <li>The copy is a separate app called <b class="k">Custom Dungeons</b>. It has its own save and it <b>cannot go online</b>. That is what keeps your real account safe.</li>
-      <li>The copy starts with a <b>new hero</b>. Your hero, gold and items from the real game are not in it. In Dungeon 46 a strong sword, armour and a ring lie next to the start: walk over them to pick them up.</li>
-      <li>Never put a fan-made level into your real game. Only use the copy.</li>
-      <li>Only add level files from makers you trust. A broken level can crash the copy. It cannot touch your real game.</li>
-      <li>If your phone is managed by a parent (Family Link), it may block step 3. Ask your parent.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="num">1</span> Save the game as one file</h2>
-    <p>Your phone keeps Magic Rampage in several pieces. A small free app puts them together into one file.</p>
-    <ol>
-      <li>Get the free app <a id="mergerLink" style="color:var(--gold)" href="https://github.com/AbdurazaaqMohammed/AntiSplit-M/releases/latest" target="_blank" rel="noopener">AntiSplit M</a>: on that page tap the file that ends with <b>.apk</b>, then open it and install it. If your phone asks, allow your browser to install apps (the same as in step 3).</li>
-      <li>Open AntiSplit M and tap <b>Select from Installed Apps</b>.</li>
-      <li>Tap <b>Magic Rampage</b> in the list.</li>
-      <li>A screen named <b>Downloads</b> opens. Tap <b>SAVE</b> at the bottom and wait for the small message <b>File saved successfully</b>.</li>
+    <h2><span class="num">1</span> Get the game file</h2>
+    <ol class="steps">
+      <li>Install the free app <b>AntiSplit M</b>.</li>
+      <li>Open it and tap <b>Select from Installed Apps</b>.</li>
+      <li>Tap <b>Magic Rampage</b>, then <b>SAVE</b>.</li>
     </ol>
-    <p class="small">The file is about 160 MB. You need about 500 MB of free space for all three steps.</p>
+    <a class="btn second" id="mergerLink" href="https://github.com/AbdurazaaqMohammed/AntiSplit-M/releases/latest" target="_blank" rel="noopener">Get AntiSplit M</a>
+    <details>
+      <summary>Help with this step</summary>
+      <p>On the AntiSplit M page, tap the file that ends with <b>.apk</b>, then open it and install it. If your phone asks, allow your browser to install apps.</p>
+      <p>After you tap SAVE, wait for the small message <b>File saved successfully</b>. The file is in your <b>Download</b> folder and is about 160 MB.</p>
+      <p>You need Magic Rampage installed from Google Play, and about 500 MB of free space.</p>
+    </details>
   </div>
 
   <div class="card">
-    <h2><span class="num">2</span> Choose the levels and make the copy</h2>
-    <p><b>Levels in your copy.</b> The first one becomes Dungeon 1, the next Dungeon 2, and so on. A new hero starts in Dungeon 1 and opens the next level by finishing the one before.</p>
+    <h2><span class="num">2</span> Make your copy</h2>
     <div id="levels"></div>
-    <label class="btn second" id="addBtn" for="pack">Add another level file</label>
+    <label class="add" id="addBtn" for="pack">+ Add a level file</label>
     <input type="file" id="pack" multiple>
     <div id="packMsg" hidden></div>
-    <p class="small">Dungeon 46 is already in the list. You only need this button for other levels: use the file the level's maker shares (a <b>.zip</b> or <b>.esc</b> file).</p>
-    <p style="margin-top:18px"><b>Now the game file.</b> Tap the button and pick the file from step 1 (its name starts with <b>com.asanteegames.magicrampage</b>). If your browser asks for access to your files, tap <b>Allow</b>. Nothing is uploaded: the work happens on your phone.</p>
     <label class="btn" id="pickBtn" for="file">Choose the game file</label>
     <input type="file" id="file">
+    <p class="small center">Its name starts with <b>com.asanteegames</b>. Nothing is uploaded.</p>
     <div id="work" hidden>
       <div id="bar"><i></i></div>
       <div class="small" id="stage">Working…</div>
@@ -89,33 +86,56 @@
     <div id="msg" hidden></div>
     <a class="btn" id="save" hidden download="CustomDungeons.apk">Save Custom Dungeons</a>
     <button class="btn second" id="anyway" hidden>Try it anyway</button>
+    <details>
+      <summary>Help with this step</summary>
+      <p><b>Dungeon 46</b> is already in the list. Add other levels with the file their maker shares (a <b>.zip</b> or <b>.esc</b> file).</p>
+      <p>With several levels, the first is Dungeon 1, the second Dungeon 2, and so on. You open the next one by finishing the one before.</p>
+      <p>If your browser asks for access to your files, tap <b>Allow</b>.</p>
+    </details>
   </div>
 
   <div class="card">
     <h2><span class="num">3</span> Install and play</h2>
-    <ol>
-      <li>Open the saved file <b>CustomDungeons.apk</b> (tap the download message, or find it in the <b>Download</b> folder of your Files app).</li>
-      <li>Your phone may say it does not allow apps from this source. Tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</li>
-      <li>Tap <b>Install</b> and wait for <b>App installed</b>. If Google Play Protect asks, tap <b>Install anyway</b> (or <b>More details</b>, then <b>Install anyway</b>).</li>
-      <li>Open the new app called <b class="k">Custom Dungeons</b>. Your real game is still there as <b>Magic Rampage</b>.</li>
-      <li>Tap to start, choose the first save slot, pick a hero and play. <b>Chapter 1, Dungeon 1</b> is the first level in your list, Dungeon 2 the second, and so on.</li>
+    <ol class="steps">
+      <li>Open the saved file <b>CustomDungeons.apk</b>.</li>
+      <li>Tap <b>Install</b>.</li>
+      <li>Open the new app <b class="k">Custom Dungeons</b> and start a new game.</li>
     </ol>
-    <div class="note">The game shows a <b>“files corrupted”</b> message for a few seconds when the level starts. That is normal for a changed level. Wait and it goes away.</div>
+    <details>
+      <summary>Help with this step</summary>
+      <p><b>The phone says it does not allow apps from this source.</b> Tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</p>
+      <p><b>Google Play Protect asks.</b> Tap <b>Install anyway</b> (or <b>More details</b>, then <b>Install anyway</b>).</p>
+      <p><b>A parent manages the phone.</b> It may block the install. Ask your parent.</p>
+      <p><b>“Files corrupted” message in the game.</b> That is normal for a changed level. It goes away after a few seconds.</p>
+      <p><b>“App not installed”.</b> Wrong file in step 2, or not enough free space. Do step 1 again.</p>
+    </details>
   </div>
 
   <div class="card">
-    <b>Questions</b>
-    <p><b>Will I get banned?</b><br>The copy has no internet access and is never signed in, so it cannot send anything about you. Your real game is not touched. I still cannot promise anything for a game I did not make, so use it at your own risk.</p>
-    <p><b>“App not installed”?</b><br>You probably picked a wrong file in step 2, or there is not enough free space. Do step 1 again and choose the new file.</p>
-    <p><b>How do I remove it?</b><br>Uninstall <b>Custom Dungeons</b> like any other app. Your real game stays.</p>
-    <p><b>Can I use my own hero?</b><br>No. The copy cannot sign in, so it starts new. In Dungeon 46, pick up the sword, armour and ring beside the start and you can fight.</p>
-    <p><b>The page says my game version is different.</b><br>The page was made for the game version shown in the message. With another version it may not work yet.</p>
-    <p><b>How do I change the levels later?</b><br>Do step 2 and step 3 again with the levels you want. The new copy installs over the old one.</p>
-    <p><b>A level is too hard for a new hero.</b><br>That depends on the level. Its maker has to put weapons and armour into the level, like Dungeon 46 does. Dungeon 46 also makes many enemies weaker in the whole copy.</p>
-    <p><b>I make levels. What file do I share?</b><br>Your level's <b>.esc</b> file, or a <b>.zip</b> with the .esc file, an optional folder <b>extra_files</b> (files that go into the game's assets folder, for example <b>extra_files/npcs/enemies/my-boss.character</b>) and an optional folder <b>lang_add</b> with <b>ui.strings.add</b> and <b>dungeon-texts.strings.add</b> (lines that are added to every language).</p>
+    <b>Good to know</b>
+    <details>
+      <summary>Will I get banned?</summary>
+      <p>The copy has no internet access and is never signed in, so it cannot send anything about you. Your real game is not touched. I still cannot promise anything for a game I did not make, so use it at your own risk. Never put a fan-made level into your real game.</p>
+    </details>
+    <details>
+      <summary>Where is my hero?</summary>
+      <p>The copy starts with a new hero. Your hero, gold and items stay in the real game. In Dungeon 46 a strong sword, armour and a ring lie next to the start: walk over them.</p>
+    </details>
+    <details>
+      <summary>How do I change the levels or remove the copy?</summary>
+      <p>To change levels, do step 2 and step 3 again. To remove it, uninstall <b>Custom Dungeons</b> like any other app. Your real game stays.</p>
+    </details>
+    <details>
+      <summary>A level is too hard or crashes</summary>
+      <p>That depends on the level and its maker. Only add levels from makers you trust. A broken level can crash the copy, but it cannot touch your real game.</p>
+    </details>
+    <details>
+      <summary>I make levels. What file do I share?</summary>
+      <p>Your level's <b>.esc</b> file, or a <b>.zip</b> with the .esc file, an optional folder <b>extra_files</b> (files for the game's assets folder, for example <b>extra_files/npcs/enemies/my-boss.character</b>) and an optional folder <b>lang_add</b> with <b>ui.strings.add</b> and <b>dungeon-texts.strings.add</b>.</p>
+    </details>
   </div>
 
-  <p class="small">These are fan-made levels. They are not made or supported by Asantee Games, the makers of Magic Rampage. Dungeon 46 version: <span id="lv"></span>.</p>
+  <p class="small">Android only. Fan-made, not made or supported by Asantee Games, the makers of Magic Rampage. Dungeon 46 version: <span id="lv"></span>.</p>
 </main>
 
 <script>
@@ -531,11 +551,11 @@ function say(kind, title, text) {
 function progress(frac, text) { work.hidden = false; $("bar").firstElementChild.style.width = Math.round(frac * 100) + "%"; $("stage").textContent = text; }
 
 const PROBLEMS = {
-  "not-apk": ["That is not the game file.", "Pick the file you saved in step 1. Its name ends with .apk."],
-  "bundle": ["This file still has the game in pieces.", "In AntiSplit M, let it merge the pieces into ONE .apk file, then pick that file here."],
-  "base-only": ["This is only one piece of the game.", "A normal backup app saves just one piece. Use AntiSplit M from step 1, then pick its file here."],
+  "not-apk": ["That is not the game file.", "Pick the file you saved in step 1."],
+  "bundle": ["This file still has the game in pieces.", "Do step 1 with AntiSplit M and pick the file it saves."],
+  "base-only": ["This is only one piece of the game.", "Do step 1 with AntiSplit M and pick the file it saves."],
   "split-required": ["This file was not merged correctly.", "Use AntiSplit M from step 1 and pick the file it saves."],
-  "already-patched": ["This is already a Custom Dungeons copy.", "Pick the file from step 1 instead. Its name starts with com.asanteegames.magicrampage."],
+  "already-patched": ["This is already a Custom Dungeons copy.", "Pick the file from step 1 instead."],
   "other-app": ["This is a different app, not Magic Rampage.", "In step 1 choose Magic Rampage in AntiSplit M."],
 };
 
@@ -553,8 +573,7 @@ async function run(file, force) {
     if (seen.kind !== "ok") { work.hidden = true; const p = PROBLEMS[seen.kind] || PROBLEMS["not-apk"]; say("bad", p[0], p[1]); return; }
     if (seen.versionCode !== PAYLOAD.game_version_code && !force) {
       work.hidden = true; current = file; anyway.hidden = false;
-      say("warn", "Your game is version " + (seen.versionName || "?") + ".", "This page was made for version " + PAYLOAD.game_version_name +
-        ". It may not work with yours. You can try: your real game is not changed either way.");
+      say("warn", "Your game is version " + (seen.versionName || "?") + ".", "This page was made for version " + PAYLOAD.game_version_name + ". It may not work. You can try: your real game is safe either way.");
       return;
     }
     if (!packs.length) { work.hidden = true; say("bad", "There is no level in your list.", "Add a level file first, or reload the page to get Dungeon 46 back."); return; }
@@ -563,7 +582,7 @@ async function run(file, force) {
       progress(stage === "read" ? 0.1 : 0.1 + 0.9 * f, stage === "read" ? "Putting the levels in…" : "Finishing the file… " + Math.round(f * 100) + "%"));
     lastUrl = URL.createObjectURL(result.apk);
     save.href = lastUrl; save.hidden = false; work.hidden = true;
-    say("ok", "Done! Your copy is ready.", "Tap “Save Custom Dungeons”, then go to step 3. Levels inside: " + packs.map((p, i) => "Dungeon " + (i + 1) + " = " + p.name).join(", ") + ".");
+    say("ok", "Done! Your copy is ready.", "Tap the button below, then go to step 3.");
     save.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (e) {
     work.hidden = true;
@@ -588,12 +607,13 @@ function drawLevels() {
   levelsBox.innerHTML = "";
   packs.forEach((p, i) => {
     const row = document.createElement("div"); row.className = "lvl";
-    const n = document.createElement("span"); n.className = "slot"; n.textContent = "Dungeon " + (i + 1);
+    const n = document.createElement("span"); n.className = "slot"; n.textContent = packs.length > 1 ? "Dungeon " + (i + 1) : "Level";
     const name = document.createElement("span"); name.className = "name"; name.textContent = p.name;
-    row.append(n, name,
+    row.append(n, name);
+    if (packs.length > 1) row.append(
       mini("▲", "Move " + p.name + " up", () => { packs.splice(i - 1, 0, packs.splice(i, 1)[0]); changed(); }, i === 0),
-      mini("▼", "Move " + p.name + " down", () => { packs.splice(i + 1, 0, packs.splice(i, 1)[0]); changed(); }, i === packs.length - 1),
-      mini("✕", "Remove " + p.name, () => { packs.splice(i, 1); changed(); }));
+      mini("▼", "Move " + p.name + " down", () => { packs.splice(i + 1, 0, packs.splice(i, 1)[0]); changed(); }, i === packs.length - 1));
+    row.append(mini("✕", "Remove " + p.name, () => { packs.splice(i, 1); changed(); }));
     levelsBox.append(row);
   });
   if (!packs.length) { const e = document.createElement("div"); e.className = "small"; e.textContent = "No level in the list. Add a level file."; levelsBox.append(e); }
@@ -603,7 +623,7 @@ function changed() {                       // a finished copy no longer matches 
   if (!save.hidden) { save.hidden = true; say("warn", "The list changed.", "Choose the game file again to make a new copy."); }
 }
 const PACK_PROBLEMS = {
-  "pack-is-apk": ["That is an app, not a level.", "The game file goes into the yellow button below. Here you add level files (.zip or .esc)."],
+  "pack-is-apk": ["That is an app, not a level.", "The game file goes into the yellow button below."],
   "bad-pack": ["That is not a level file.", "Use the .zip or .esc file that the level's maker shares."],
 };
 async function addPacks(files) {
@@ -617,7 +637,7 @@ async function addPacks(files) {
   }
   changed();
   if (added.length && packMsg.hidden) note(skipped.length ? "warn" : "ok", "Added: " + added.join(", ") + ".",
-    skipped.length ? " " + skipped.length + " file(s) in it were left out because this page does not allow them." : " Use the arrows to change the order.");
+    skipped.length ? " " + skipped.length + " file(s) in it were left out because this page does not allow them." : "");
 }
 packInput.addEventListener("change", () => { const fs = [...packInput.files]; packInput.value = ""; if (fs.length) addPacks(fs); });
 if (PAYLOAD && supported()) D46Patcher.payloadPack(PAYLOAD, "Dungeon 46").then((p) => { packs.unshift(p); drawLevels(); });
