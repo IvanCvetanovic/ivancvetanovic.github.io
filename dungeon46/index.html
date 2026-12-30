@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dungeon 46 for Android</title>
+<title>Custom dungeons for Magic Rampage on Android</title>
 <style>
   :root { --bg:#15171c; --card:#20242c; --line:#343a46; --text:#eef0f4; --soft:#aab1bf; --gold:#f2b632; --ok:#57c27a; --bad:#ff7b72; }
   * { box-sizing: border-box; }
@@ -29,6 +29,14 @@
   #msg { margin-top:12px; padding:12px 14px; border-radius:10px; background:#262a33; }
   #msg.ok { border:2px solid var(--ok); } #msg.bad { border:2px solid var(--bad); } #msg.warn { border:2px solid var(--gold); }
   #msg b { display:block; margin-bottom:4px; font-size:19px; }
+  #packMsg { margin-top:12px; padding:10px 14px; border-radius:10px; background:#262a33; }
+  #packMsg.ok { border:2px solid var(--ok); } #packMsg.bad { border:2px solid var(--bad); } #packMsg.warn { border:2px solid var(--gold); }
+  #packMsg b { display:block; margin-bottom:4px; }
+  .lvl { display:flex; align-items:center; gap:8px; padding:10px 12px; margin-top:8px; border:1px solid var(--line); border-radius:10px; background:#262a33; }
+  .lvl .slot { color:var(--gold); font-weight:700; white-space:nowrap; }
+  .lvl .name { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .mini { min-width:44px; min-height:44px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text); font-size:18px; }
+  .mini:disabled { opacity:.3; }
   [hidden] { display:none !important; }
   small, .small { color:var(--soft); font-size:15px; }
   b.k { color: var(--gold); }
@@ -36,16 +44,17 @@
 </head>
 <body>
 <main>
-  <h1><span>Dungeon 46</span> for Android</h1>
-  <p class="lead">A fan-made level for Magic Rampage. This page makes a <b>second copy</b> of the game on your phone with Dungeon 46 inside. Your real game and your account are not changed.</p>
+  <h1><span>Custom dungeons</span> on Android</h1>
+  <p class="lead">Play fan-made levels for Magic Rampage, like <b>Dungeon 46</b>. This page makes a <b>second copy</b> of the game on your phone with the levels inside. Your real game and your account are not changed.</p>
 
   <div class="card">
     <b>Read this first</b>
     <ul>
       <li>You need an <b>Android</b> phone or tablet with <b>Magic Rampage installed from Google Play</b>. It does not work on iPhone or iPad.</li>
-      <li>The copy is a separate app called <b class="k">Dungeon 46</b>. It has its own save and it <b>cannot go online</b>. That is what keeps your real account safe.</li>
-      <li>The copy starts with a <b>new hero</b>. Your hero, gold and items from the real game are not in it. A strong sword, armour and a ring lie next to the start: walk over them to pick them up.</li>
-      <li>Never put the Dungeon 46 level into your real game. Only use the copy.</li>
+      <li>The copy is a separate app called <b class="k">Custom Dungeons</b>. It has its own save and it <b>cannot go online</b>. That is what keeps your real account safe.</li>
+      <li>The copy starts with a <b>new hero</b>. Your hero, gold and items from the real game are not in it. In Dungeon 46 a strong sword, armour and a ring lie next to the start: walk over them to pick them up.</li>
+      <li>Never put a fan-made level into your real game. Only use the copy.</li>
+      <li>Only add level files from makers you trust. A broken level can crash the copy. It cannot touch your real game.</li>
       <li>If your phone is managed by a parent (Family Link), it may block step 3. Ask your parent.</li>
     </ul>
   </div>
@@ -63,27 +72,33 @@
   </div>
 
   <div class="card">
-    <h2><span class="num">2</span> Turn it into Dungeon 46</h2>
-    <p>Tap the button and pick the file from step 1 (its name starts with <b>com.asanteegames.magicrampage</b>). If your browser asks for access to your files, tap <b>Allow</b>. Nothing is uploaded: the work happens on your phone.</p>
-    <label class="btn" id="pickBtn" for="file">Choose the file</label>
+    <h2><span class="num">2</span> Choose the levels and make the copy</h2>
+    <p><b>Levels in your copy.</b> The first one becomes Dungeon 1, the next Dungeon 2, and so on. A new hero starts in Dungeon 1 and opens the next level by finishing the one before.</p>
+    <div id="levels"></div>
+    <label class="btn second" id="addBtn" for="pack">Add another level file</label>
+    <input type="file" id="pack" multiple>
+    <div id="packMsg" hidden></div>
+    <p class="small">Dungeon 46 is already in the list. You only need this button for other levels: use the file the level's maker shares (a <b>.zip</b> or <b>.esc</b> file).</p>
+    <p style="margin-top:18px"><b>Now the game file.</b> Tap the button and pick the file from step 1 (its name starts with <b>com.asanteegames.magicrampage</b>). If your browser asks for access to your files, tap <b>Allow</b>. Nothing is uploaded: the work happens on your phone.</p>
+    <label class="btn" id="pickBtn" for="file">Choose the game file</label>
     <input type="file" id="file">
     <div id="work" hidden>
       <div id="bar"><i></i></div>
       <div class="small" id="stage">Working…</div>
     </div>
     <div id="msg" hidden></div>
-    <a class="btn" id="save" hidden download="Dungeon46.apk">Save Dungeon 46</a>
+    <a class="btn" id="save" hidden download="CustomDungeons.apk">Save Custom Dungeons</a>
     <button class="btn second" id="anyway" hidden>Try it anyway</button>
   </div>
 
   <div class="card">
     <h2><span class="num">3</span> Install and play</h2>
     <ol>
-      <li>Open the saved file <b>Dungeon46.apk</b> (tap the download message, or find it in the <b>Download</b> folder of your Files app).</li>
+      <li>Open the saved file <b>CustomDungeons.apk</b> (tap the download message, or find it in the <b>Download</b> folder of your Files app).</li>
       <li>Your phone may say it does not allow apps from this source. Tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</li>
       <li>Tap <b>Install</b> and wait for <b>App installed</b>. If Google Play Protect asks, tap <b>Install anyway</b> (or <b>More details</b>, then <b>Install anyway</b>).</li>
-      <li>Open the new app called <b class="k">Dungeon 46</b>. Your real game is still there as <b>Magic Rampage</b>.</li>
-      <li>Tap to start, choose the first save slot, pick a hero and play <b>Chapter 1, Dungeon 1</b>. That is Dungeon 46.</li>
+      <li>Open the new app called <b class="k">Custom Dungeons</b>. Your real game is still there as <b>Magic Rampage</b>.</li>
+      <li>Tap to start, choose the first save slot, pick a hero and play. <b>Chapter 1, Dungeon 1</b> is the first level in your list, Dungeon 2 the second, and so on.</li>
     </ol>
     <div class="note">The game shows a <b>“files corrupted”</b> message for a few seconds when the level starts. That is normal for a changed level. Wait and it goes away.</div>
   </div>
@@ -92,12 +107,15 @@
     <b>Questions</b>
     <p><b>Will I get banned?</b><br>The copy has no internet access and is never signed in, so it cannot send anything about you. Your real game is not touched. I still cannot promise anything for a game I did not make, so use it at your own risk.</p>
     <p><b>“App not installed”?</b><br>You probably picked a wrong file in step 2, or there is not enough free space. Do step 1 again and choose the new file.</p>
-    <p><b>How do I remove it?</b><br>Uninstall <b>Dungeon 46</b> like any other app. Your real game stays.</p>
-    <p><b>Can I use my own hero?</b><br>No. The copy cannot sign in, so it starts new. Pick up the sword, armour and ring beside the start and you can fight.</p>
-    <p><b>The page says my game version is different.</b><br>The level was made for the game version shown in the message. With another version it may not work yet.</p>
+    <p><b>How do I remove it?</b><br>Uninstall <b>Custom Dungeons</b> like any other app. Your real game stays.</p>
+    <p><b>Can I use my own hero?</b><br>No. The copy cannot sign in, so it starts new. In Dungeon 46, pick up the sword, armour and ring beside the start and you can fight.</p>
+    <p><b>The page says my game version is different.</b><br>The page was made for the game version shown in the message. With another version it may not work yet.</p>
+    <p><b>How do I change the levels later?</b><br>Do step 2 and step 3 again with the levels you want. The new copy installs over the old one.</p>
+    <p><b>A level is too hard for a new hero.</b><br>That depends on the level. Its maker has to put weapons and armour into the level, like Dungeon 46 does. Dungeon 46 also makes many enemies weaker in the whole copy.</p>
+    <p><b>I make levels. What file do I share?</b><br>Your level's <b>.esc</b> file, or a <b>.zip</b> with the .esc file, an optional folder <b>extra_files</b> (files that go into the game's assets folder, for example <b>extra_files/npcs/enemies/my-boss.character</b>) and an optional folder <b>lang_add</b> with <b>ui.strings.add</b> and <b>dungeon-texts.strings.add</b> (lines that are added to every language).</p>
   </div>
 
-  <p class="small">Dungeon 46 is a fan-made level. It is not made or supported by Asantee Games, the makers of Magic Rampage. Level version: <span id="lv"></span>.</p>
+  <p class="small">These are fan-made levels. They are not made or supported by Asantee Games, the makers of Magic Rampage. Dungeon 46 version: <span id="lv"></span>.</p>
 </main>
 
 <script>
@@ -109,7 +127,7 @@
   const OLD_PKG = "com.asanteegames.magicrampage";
   const NEW_PKG = "com.fanmade.dungeon46.mrclone";           // must have the same length as OLD_PKG
   const ALIGN = 16384;
-  const APP_LABEL = "Dungeon 46";
+  let APP_LABEL = "Custom Dungeons";   // the name of the copy in the app list
   const te = new TextEncoder(), td = new TextDecoder();
 
   class PatchError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
@@ -332,7 +350,8 @@
   /* ---------- the patch ---------- */
   async function unpackPayload(payload) {
     const files = {};
-    for (const name of Object.keys(payload.files)) files[name] = await through(b64(payload.files[name]), new DecompressionStream("gzip"));
+    for (const name of Object.keys(payload.files)) files[name] = payload.files[name] instanceof Uint8Array ? payload.files[name]
+      : await through(b64(payload.files[name]), new DecompressionStream("gzip"));
     return files;
   }
 
@@ -366,6 +385,7 @@
     step("read", 1);
     const files = await unpackPayload(payload);
     const appendFor = (name) => { const m = /^assets\/lang\/[^/]+\/([^/]+)$/.exec(name); return m && payload.appends[m[1]] ? te.encode(payload.appends[m[1]]) : null; };
+    const wantsTexts = Object.values(payload.appends).some(Boolean);
     const todo = new Map(Object.entries(files));
     const parts = [], central = []; let out = 0, count = 0, filler = 0, runStart = -1, runEnd = -1, runDelta = 0, runList = [];
 
@@ -414,7 +434,7 @@
     }
     flushRun();
     for (const [n, data] of todo) { addNew(n, data); report.added.push(n); }
-    if (report.appended.length === 0) throw new PatchError("other-app", "no language files found");
+    if (wantsTexts && report.appended.length === 0) throw new PatchError("other-app", "no language files found");
 
     const cd = concat(central), body = new Blob(parts);
     if (body.size !== out) throw new PatchError("internal", "size mismatch");
@@ -424,7 +444,75 @@
     return { apk, report, info: seen.manifest.info };
   }
 
-  root.D46Patcher = { patch, inspect, PatchError, NEW_PKG, OLD_PKG };
+  /* ---------- level packs ----------
+     A level pack is one level as its maker shares it: a bare .esc scene, or a .zip holding
+       one .esc (anywhere but extra_files), optional extra_files/<path inside the game's assets>,
+       optional lang_add/ui.strings.add and lang_add/dungeon-texts.strings.add, optional package.json {"name": ...}.
+     A pack is { name, scene, files: {assets path: bytes}, appends: {strings file: text}, skipped: [names] }. */
+  const PACK_DIRS = /^(entities|items|npcs|sprites|effects|particles|soundfx|music|layers|scenes)\/[A-Za-z0-9_.\-\/ ]+$/;
+  const PACK_MAX = 80 * 1024 * 1024, SLOTS = 45;
+  const isScene = (b) => { const s = td.decode(b.subarray(0, 4096)); return s.indexOf("<Ethanon") >= 0 && td.decode(b.subarray(0, 200000)).indexOf("<EntitiesInScene") >= 0; };
+  const safeAsset = (rel) => PACK_DIRS.test(rel) && rel.indexOf("..") < 0 && rel.indexOf("//") < 0 && !/\.(bin|so|dex|apk)$/i.test(rel) &&
+    !/^scenes\/dungeon\d+\.esc$/.test(rel) && !/^scenes\/hashes\//.test(rel);
+
+  async function readPack(file) {
+    const title = String(file.name || "Level").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 40) || "Level";
+    const head = await read(file, 0, Math.min(file.size, 4));
+    if (!(head[0] === 0x50 && head[1] === 0x4b)) {
+      if (file.size > PACK_MAX) throw new PatchError("bad-pack", "too big");
+      const scene = await read(file, 0, file.size);
+      if (!isScene(scene)) throw new PatchError("bad-pack", "not a level");
+      return { name: title, scene, files: {}, appends: {}, skipped: [] };
+    }
+    let entries;
+    try { entries = (await readZip(file)).filter((e) => !e.name.endsWith("/")); } catch (e) { throw new PatchError("bad-pack", e.message); }
+    if (entries.some((e) => e.name === "AndroidManifest.xml")) throw new PatchError("pack-is-apk", "an app, not a level");
+    let total = 0; for (const e of entries) total += e.usize;
+    if (total > PACK_MAX || entries.length > 3000) throw new PatchError("bad-pack", "too big");
+    const top = entries.length && entries[0].name.indexOf("/") > 0 ? entries[0].name.slice(0, entries[0].name.indexOf("/") + 1) : "";
+    const cut = top && top !== "extra_files/" && top !== "lang_add/" && top !== "scenes/" && entries.every((e) => e.name.startsWith(top)) ? top.length : 0;
+    const pack = { name: title, scene: null, files: {}, appends: {}, skipped: [] };
+    const scenes = [];
+    for (const e of entries) {
+      const n = e.name.slice(cut);
+      if (n.startsWith("extra_files/")) {
+        const rel = n.slice(12);
+        if (safeAsset(rel)) pack.files["assets/" + rel] = await entryData(file, e); else pack.skipped.push(n);
+      } else if (/^lang_add\/(ui|dungeon-texts)\.strings\.add$/.test(n)) {
+        pack.appends[n.slice(9, -4)] = td.decode(await entryData(file, e)).trim();
+      } else if (n === "package.json") {
+        try { const j = JSON.parse(td.decode(await entryData(file, e))); if (j && typeof j.title === "string") pack.name = j.title.slice(0, 40); else if (j && typeof j.name === "string") pack.name = j.name.slice(0, 40); } catch (x) { /* the file name is used */ }
+      } else if (/\.esc$/i.test(n)) scenes.push(e);
+    }
+    if (scenes.length !== 1) throw new PatchError("bad-pack", scenes.length ? "more than one level in the file" : "no level in the file");
+    pack.scene = await entryData(file, scenes[0]);
+    if (!isScene(pack.scene)) throw new PatchError("bad-pack", "not a level");
+    return pack;
+  }
+
+  /* the page's built-in payload as a pack */
+  async function payloadPack(payload, name) {
+    const files = await unpackPayload(payload), scene = files["assets/scenes/dungeon0.esc"];
+    delete files["assets/scenes/dungeon0.esc"];
+    return { name, scene, files, appends: Object.assign({}, payload.appends), skipped: [] };
+  }
+
+  /* packs in play order -> one payload for patch(): pack 0 becomes Dungeon 1, pack 1 Dungeon 2 ...
+     clashes: extra files that two packs both bring (the later pack wins) */
+  function combine(packs) {
+    if (!packs.length || packs.length > SLOTS) throw new PatchError("bad-pack", "1 to " + SLOTS + " levels");
+    const files = {}, appends = {}, clashes = [];
+    packs.forEach((p, i) => {
+      for (const n of Object.keys(p.files)) { if (files[n]) clashes.push(n); files[n] = p.files[n]; }
+      for (const n of Object.keys(p.appends)) appends[n] = (appends[n] ? appends[n] + "\n" : "") + p.appends[n];
+      files["assets/scenes/dungeon" + i + ".esc"] = p.scene;
+    });
+    for (const n of ["ui.strings", "dungeon-texts.strings"]) if (!appends[n]) appends[n] = "";
+    return { files, appends, clashes };
+  }
+
+  root.D46Patcher = { patch, inspect, readPack, payloadPack, combine, PatchError, NEW_PKG, OLD_PKG, SLOTS,
+    setLabel: (s) => { APP_LABEL = String(s).slice(0, 30); } };
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 </script>
@@ -447,7 +535,7 @@ const PROBLEMS = {
   "bundle": ["This file still has the game in pieces.", "In AntiSplit M, let it merge the pieces into ONE .apk file, then pick that file here."],
   "base-only": ["This is only one piece of the game.", "A normal backup app saves just one piece. Use AntiSplit M from step 1, then pick its file here."],
   "split-required": ["This file was not merged correctly.", "Use AntiSplit M from step 1 and pick the file it saves."],
-  "already-patched": ["This is already the Dungeon 46 copy.", "You do not need this page again. Go to step 3 and install it."],
+  "already-patched": ["This is already a Custom Dungeons copy.", "Pick the file from step 1 instead. Its name starts with com.asanteegames.magicrampage."],
   "other-app": ["This is a different app, not Magic Rampage.", "In step 1 choose Magic Rampage in AntiSplit M."],
 };
 
@@ -465,15 +553,17 @@ async function run(file, force) {
     if (seen.kind !== "ok") { work.hidden = true; const p = PROBLEMS[seen.kind] || PROBLEMS["not-apk"]; say("bad", p[0], p[1]); return; }
     if (seen.versionCode !== PAYLOAD.game_version_code && !force) {
       work.hidden = true; current = file; anyway.hidden = false;
-      say("warn", "Your game is version " + (seen.versionName || "?") + ".", "Dungeon 46 was made for version " + PAYLOAD.game_version_name +
+      say("warn", "Your game is version " + (seen.versionName || "?") + ".", "This page was made for version " + PAYLOAD.game_version_name +
         ". It may not work with yours. You can try: your real game is not changed either way.");
       return;
     }
-    const result = await D46Patcher.patch(file, PAYLOAD, KEY, (stage, f) =>
-      progress(stage === "read" ? 0.1 : 0.1 + 0.9 * f, stage === "read" ? "Putting Dungeon 46 in…" : "Finishing the file… " + Math.round(f * 100) + "%"));
+    if (!packs.length) { work.hidden = true; say("bad", "There is no level in your list.", "Add a level file first, or reload the page to get Dungeon 46 back."); return; }
+    const combined = D46Patcher.combine(packs);
+    const result = await D46Patcher.patch(file, combined, KEY, (stage, f) =>
+      progress(stage === "read" ? 0.1 : 0.1 + 0.9 * f, stage === "read" ? "Putting the levels in…" : "Finishing the file… " + Math.round(f * 100) + "%"));
     lastUrl = URL.createObjectURL(result.apk);
     save.href = lastUrl; save.hidden = false; work.hidden = true;
-    say("ok", "Done! Dungeon 46 is ready.", "Tap “Save Dungeon 46”, then go to step 3.");
+    say("ok", "Done! Your copy is ready.", "Tap “Save Custom Dungeons”, then go to step 3. Levels inside: " + packs.map((p, i) => "Dungeon " + (i + 1) + " = " + p.name).join(", ") + ".");
     save.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (e) {
     work.hidden = true;
@@ -482,6 +572,57 @@ async function run(file, force) {
     else say("bad", "Something went wrong.", "Close other apps, reload this page and try again. If it keeps happening, write this in the comments: " + (e && e.message ? e.message : e));
   }
 }
+
+/* ---------- the list of levels ---------- */
+let packs = [];
+const levelsBox = $("levels"), packMsg = $("packMsg"), packInput = $("pack");
+function note(kind, title, text) {
+  packMsg.hidden = false; packMsg.className = kind; packMsg.innerHTML = "";
+  const b = document.createElement("b"); b.textContent = title; packMsg.append(b, document.createTextNode(text));
+}
+function mini(text, label, on, off) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = text; b.setAttribute("aria-label", label);
+  b.disabled = !!off; b.addEventListener("click", on); return b;
+}
+function drawLevels() {
+  levelsBox.innerHTML = "";
+  packs.forEach((p, i) => {
+    const row = document.createElement("div"); row.className = "lvl";
+    const n = document.createElement("span"); n.className = "slot"; n.textContent = "Dungeon " + (i + 1);
+    const name = document.createElement("span"); name.className = "name"; name.textContent = p.name;
+    row.append(n, name,
+      mini("▲", "Move " + p.name + " up", () => { packs.splice(i - 1, 0, packs.splice(i, 1)[0]); changed(); }, i === 0),
+      mini("▼", "Move " + p.name + " down", () => { packs.splice(i + 1, 0, packs.splice(i, 1)[0]); changed(); }, i === packs.length - 1),
+      mini("✕", "Remove " + p.name, () => { packs.splice(i, 1); changed(); }));
+    levelsBox.append(row);
+  });
+  if (!packs.length) { const e = document.createElement("div"); e.className = "small"; e.textContent = "No level in the list. Add a level file."; levelsBox.append(e); }
+}
+function changed() {                       // a finished copy no longer matches the list
+  drawLevels();
+  if (!save.hidden) { save.hidden = true; say("warn", "The list changed.", "Choose the game file again to make a new copy."); }
+}
+const PACK_PROBLEMS = {
+  "pack-is-apk": ["That is an app, not a level.", "The game file goes into the yellow button below. Here you add level files (.zip or .esc)."],
+  "bad-pack": ["That is not a level file.", "Use the .zip or .esc file that the level's maker shares."],
+};
+async function addPacks(files) {
+  packMsg.hidden = true;
+  if (!supported()) { note("bad", "This browser is too old.", "Open this page in Chrome and update Chrome in Google Play first."); return; }
+  const added = [], skipped = [];
+  for (const f of files) {
+    if (packs.length >= D46Patcher.SLOTS) { note("bad", "The list is full.", "The game has " + D46Patcher.SLOTS + " dungeons."); break; }
+    try { const p = await D46Patcher.readPack(f); packs.push(p); added.push(p.name); skipped.push(...p.skipped); }
+    catch (e) { const p = PACK_PROBLEMS[e && e.code] || PACK_PROBLEMS["bad-pack"]; note("bad", p[0], p[1] + " (" + f.name + ")"); }
+  }
+  changed();
+  if (added.length && packMsg.hidden) note(skipped.length ? "warn" : "ok", "Added: " + added.join(", ") + ".",
+    skipped.length ? " " + skipped.length + " file(s) in it were left out because this page does not allow them." : " Use the arrows to change the order.");
+}
+packInput.addEventListener("change", () => { const fs = [...packInput.files]; packInput.value = ""; if (fs.length) addPacks(fs); });
+if (PAYLOAD && supported()) D46Patcher.payloadPack(PAYLOAD, "Dungeon 46").then((p) => { packs.unshift(p); drawLevels(); });
+else drawLevels();
+
 fileInput.addEventListener("change", () => { const f = fileInput.files[0]; fileInput.value = ""; if (f) run(f, false); });
 anyway.addEventListener("click", () => { if (current) run(current, true); });
 </script>
